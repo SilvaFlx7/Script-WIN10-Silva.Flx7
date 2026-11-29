@@ -1,0 +1,1165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+	<!--https://schneegans.de/windows/unattend-generator/?LanguageMode=Unattended&UILanguage=pt-BR&Locale=pt-BR&Keyboard=00010416&GeoLocation=32&PEMode=Default&WindowsEditionMode=Generic&WindowsEdition=pro&ProcessorArchitecture=amd64&HidePowerShellWindows=true&ComputerNameMode=Custom&ComputerName=Desktop-1705&TimeZoneMode=Implicit&UserAccountMode=Unattended&AccountName0=Silva&AccountDisplayName0=SilvaFlx7&AccountPassword0=&AccountGroup0=Administrators&AutoLogonMode=Own&PasswordExpirationMode=Unlimited&LockoutMode=Default&HideFiles=None&HideInfoTip=true&LaunchToThisPC=true&ShowEndTask=true&TaskbarSearch=Icon&TaskbarIconsMode=Default&DisableBingResults=true&StartTilesMode=Empty&StartPinsMode=Default&DisableAppSuggestions=true&PreventDeviceEncryption=true&HideEdgeFre=true&DisableEdgeStartupBoost=true&DeleteWindowsOld=true&PreventDeviceApps=true&ProcessAudit=true&EffectsMode=Appearance&DeleteEdgeDesktopIcon=true&DesktopIconsMode=Custom&IconControlPanel=true&IconRecycleBin=true&StartFoldersMode=Custom&StartFolderDownloads=true&StartFolderFileExplorer=true&StartFolderSettings=true&CoreIsolationMode=Disabled&WifiMode=Interactive&ExpressSettings=DisableAll&LockKeysMode=Skip&StickyKeysMode=Disabled&ColorMode=Custom&SystemColorTheme=Dark&AppsColorTheme=Dark&AccentColor=%23ff0000&AccentColorOnStart=true&WallpaperMode=Script&WallpaperScript=%24ImagePath+%3D+%22D%3A%5Cmodify%5Cwatermark%5Cwallpaper.png%22%0D%0A%0D%0A%23+Estilo%3A+0+%3D+Centralizado%2C+2+%3D+Esticado%2C+6+%3D+Ajustar%2C+10+%3D+Preencher%0D%0A%24Style+%3D+%2210%22%0D%0A%0D%0Aif+%28-not+%28Test-Path+-Path+%24ImagePath%29%29+%7B%0D%0A++++Write-Error+%22Arquivo+de+imagem+n%C3%A3o+encontrado%3A+%24ImagePath%22%0D%0A++++exit+1%0D%0A%7D%0D%0A%0D%0A%24ResolvedPath+%3D+%28Resolve-Path+-Path+%24ImagePath%29.Path%0D%0A%24DesktopReg+%3D+%22HKCU%3A%5CControl+Panel%5CDesktop%22%0D%0A%0D%0ASet-ItemProperty+-Path+%24DesktopReg+-Name+%22WallpaperStyle%22+-Value+%24Style%0D%0ASet-ItemProperty+-Path+%24DesktopReg+-Name+%22TileWallpaper%22+-Value+%220%22%0D%0ASet-ItemProperty+-Path+%24DesktopReg+-Name+%22Wallpaper%22+-Value+%24ResolvedPath%0D%0A%0D%0A%24Signature+%3D+%40%22%0D%0Ausing+System%3B%0D%0Ausing+System.Runtime.InteropServices%3B%0D%0A%0D%0Apublic+class+Wallpaper+%7B%0D%0A++++%5BDllImport%28%22user32.dll%22%2C+SetLastError+%3D+true%2C+CharSet+%3D+CharSet.Auto%29%5D%0D%0A++++public+static+extern+int+SystemParametersInfo%28int+uAction%2C+int+uParam%2C+string+lpvParam%2C+int+fuWinIni%29%3B%0D%0A%7D%0D%0A%22%40%0D%0A%0D%0AAdd-Type+-TypeDefinition+%24Signature+-ErrorAction+SilentlyContinue%0D%0A%0D%0A%24SPI_SETDESKWALLPAPER+%3D+0x0014%0D%0A%24SPIF_UPDATEINIFILE+++%3D+0x01%0D%0A%24SPIF_SENDCHANGE++++++%3D+0x02%0D%0A%0D%0A%5BWallpaper%5D%3A%3ASystemParametersInfo%28%24SPI_SETDESKWALLPAPER%2C+0%2C+%24ResolvedPath%2C+%28%24SPIF_UPDATEINIFILE+-bor+%24SPIF_SENDCHANGE%29%29+%7C+Out-Null%0D%0A&LockScreenMode=Default&Remove3DViewer=true&RemoveBingSearch=true&RemoveCamera=true&RemoveClipchamp=true&RemoveCopilot=true&RemoveCortana=true&RemoveDevHome=true&RemoveWindowsHello=true&RemoveFamily=true&RemoveFeedbackHub=true&RemoveGetHelp=true&RemoveHandwriting=true&RemoveMailCalendar=true&RemoveMaps=true&RemoveMathInputPanel=true&RemoveMixedReality=true&RemoveZuneVideo=true&RemoveNews=true&RemoveOffice365=true&RemoveOneDrive=true&RemoveOneNote=true&RemoveOneSync=true&RemoveOpenSSHClient=true&RemovePaint=true&RemovePaint3D=true&RemovePeople=true&RemovePowerAutomate=true&RemoveQuickAssist=true&RemoveRecall=true&RemoveRdpClient=true&RemoveSkype=true&RemoveSnippingTool=true&RemoveSolitaire=true&RemoveSpeech=true&RemoveStepsRecorder=true&RemoveStickyNotes=true&RemoveTeams=true&RemoveGetStarted=true&RemoveToDo=true&RemoveVoiceRecorder=true&RemoveWallet=true&RemoveWindowsMediaPlayer=true&RemoveZuneMusic=true&RemoveWordPad=true&RemoveXboxApps=true&RemoveYourPhone=true&DefaultUserScript0=Windows+Registry+Editor+Version+5.00%0D%0A%0D%0A%5BHKEY_LOCAL_MACHINE%5CSYSTEM%5CControlSet001%5CServices%5CNdu%5D%0D%0A%22Start%22%3Ddword%3A00000008%0D%0A%0D%0A%5BHKEY_LOCAL_MACHINE%5CSOFTWARE%5CMicrosoft%5CWindows+NT%5CCurrentVersion%5CMultimedia%5CSystemProfile%5D%0D%0A%22SystemResponsiveness%22%3Ddword%3A00000005%0D%0A%22NetworkThrottlingIndex%22%3Ddword%3Affffffff%0D%0A%0D%0A%5BHKEY_LOCAL_MACHINE%5CSOFTWARE%5CMicrosoft%5CWindows+NT%5CCurrentVersion%5CMultimedia%5CSystemProfile%5CTasks%5CGames%5D%0D%0A%22GPU+Priority%22%3Ddword%3A00000008%0D%0A%22Priority%22%3Ddword%3A00000006%0D%0A%22Scheduling+Category%22%3D%22High%22%0D%0A%22SFIO+Priority%22%3D%22High%22%0D%0A%0D%0A%5BHKEY_LOCAL_MACHINE%5CSOFTWARE%5CPolicies%5CMicrosoft%5CWindows%5CGameDVR%5D%0D%0A%22AllowGameDVR%22%3Ddword%3A00000000%0D%0A%0D%0A%5BHKEY_LOCAL_MACHINE%5CSYSTEM%5CControlSet001%5CControl%5CPriorityControl%5D%0D%0A%22Win32PrioritySeparation%22%3Ddword%3A00000026%0D%0A%0D%0A%5BHKEY_LOCAL_MACHINE%5CSYSTEM%5CControlSet001%5CServices%5CWSearch%5D%0D%0A%22Start%22%3Ddword%3A00000004%0D%0A&DefaultUserScriptType0=Reg&FirstLogonScript0=Get-NetConnectionProfile+-ErrorAction+SilentlyContinue+%7C+Where-Object+%7B+%24_.NetworkCategory+-eq+%27Public%27+%7D+%7C+Set-NetConnectionProfile+-NetworkCategory+Private%0D%0A&FirstLogonScriptType0=Ps1&FirstLogonScript1=%24powercfg+%3D+%22%24env%3Awindir%5CSystem32%5Cpowercfg.exe%22%0D%0A%24ultimateTemplate+%3D+%22e9a42b02-d5df-448d-aa00-03f14749eb61%22%0D%0A%24highPerfFallback+%3D+%228c5e7fda-e8bf-4a96-9a85-a6e23a8c635c%22%0D%0A%0D%0A%23+1.+Verifica+se+o+plano+Desempenho+Maximo+ja+existe+para+nao+duplicar%0D%0A%24planosExistentes+%3D+%26+%24powercfg+%2FList%0D%0A%24linhaUltimate+%3D+%24planosExistentes+%7C+Where-Object+%7B+%24_+-match+%22Ultimate+Performance%7CDesempenho+M%5Ba%C3%A1%5Dximo%22+%7D+%7C+Select-Object+-First+1%0D%0A%0D%0Aif+%28%24linhaUltimate+-match+%27%5Cb%28%5Ba-f0-9-%5D%7B36%7D%29%5Cb%27%29+%7B%0D%0A++++%26+%24powercfg+%2FSetActive+%24Matches%5B1%5D%0D%0A%7D+else+%7B%0D%0A++++%24out+%3D+%26+%24powercfg+%2FDuplicateScheme+%24ultimateTemplate+2%3E%24null%0D%0A++++if+%28%24out+-match+%27%5Cb%28%5Ba-f0-9-%5D%7B36%7D%29%5Cb%27%29+%7B%0D%0A++++++++%26+%24powercfg+%2FSetActive+%24Matches%5B1%5D%0D%0A++++%7D+else+%7B%0D%0A++++++++%23+Fallback+para+Alto+Desempenho+caso+o+hardware+use+Modern+Standby%0D%0A++++++++%26+%24powercfg+%2FSetActive+%24highPerfFallback+2%3E%24null%0D%0A++++++++Write-Warning+%22Ultimate+Performance+indisponivel+neste+hardware%3B+plano+Alto+Desempenho+ativado.%22%0D%0A++++%7D%0D%0A%7D&FirstLogonScriptType1=Ps1&FirstLogonScript2=%24isAdmin+%3D+%28%5BSecurity.Principal.WindowsPrincipal%5D%5BSecurity.Principal.WindowsIdentity%5D%3A%3AGetCurrent%28%29%29.IsInRole%28%5BSecurity.Principal.WindowsBuiltInRole%5D%3A%3AAdministrator%29%0D%0Aif+%28-not+%24isAdmin%29+%7B%0D%0A++++Write-Warning+%22Execute+o+PowerShell+como+Administrador+para+instalar+todos+os+programas.%22%0D%0A++++return%0D%0A%7D%0D%0A%0D%0A%24ProgressPreference+%3D+%27SilentlyContinue%27%0D%0Atry+%7B%0D%0A++++%5BNet.ServicePointManager%5D%3A%3ASecurityProtocol+%3D+%5BNet.SecurityProtocolType%5D%3A%3ATls12+-bor+%5BNet.SecurityProtocolType%5D%3A%3ATls13%0D%0A%7D+catch+%7B%0D%0A++++%5BNet.ServicePointManager%5D%3A%3ASecurityProtocol+%3D+%5BNet.SecurityProtocolType%5D%3A%3ATls12%0D%0A%7D%0D%0A%0D%0A%24headers+%3D+%40%7B+%22User-Agent%22+%3D+%22Mozilla%2F5.0+%28Windows+NT+10.0%3B+Win64%3B+x64%29%22+%7D%0D%0A%24pastaTemp+%3D+%22%24env%3ATEMP%5CSetupPosFormatacao%22%0D%0ANew-Item+-ItemType+Directory+-Path+%24pastaTemp+-Force+%7C+Out-Null%0D%0A%0D%0A%24ghApi+%3D+%22https%3A%2F%2F%22+%2B+%28%40%28%22api%22%2C+%22github%22%2C+%22com%22%29+-join+%22.%22%29%0D%0A%0D%0Afunction+Get-ManifestUrl+%7B%0D%0A++++param%28%5Bstring%5D%24RelPath%2C+%5Bstring%5D%24ArchFilter+%3D+%22x64%22%29%0D%0A++++%24baseUrl+%3D+%24ghApi+%2B+%22%2Frepos%2Fmicrosoft%2Fwinget-pkgs%2Fcontents%2F%22+%2B+%24RelPath%0D%0A++++%24versoes+%3D+Invoke-RestMethod+-Uri+%24baseUrl+-Headers+%24headers%0D%0A++++%24ultima+%3D+%28%24versoes+%7C+Where-Object+%7B+%24_.type+-eq+%22dir%22+%7D+%7C+Sort-Object+%7B%0D%0A++++++++try+%7B%0D%0A++++++++++++%24limpo+%3D+%28%24_.name+-replace+%27%5B%5E0-9.%5D%27%2C+%27%27%29.Trim%28%27.%27%29%0D%0A++++++++++++%24partes+%3D+%40%28%24limpo+-split+%27%5C.%27+%7C+Where-Object+%7B+%24_+-ne+%27%27+%7D+%7C+Select-Object+-First+4%29%0D%0A++++++++++++if+%28%24partes.Count+-eq+1%29+%7B+%24partes+%2B%3D+%220%22+%7D%0D%0A++++++++++++%5Bversion%5D%28%24partes+-join+%27.%27%29%0D%0A++++++++%7D+catch+%7B%0D%0A++++++++++++%5Bversion%5D%220.0.0.0%22%0D%0A++++++++%7D%0D%0A++++%7D+-Descending+%7C+Select-Object+-First+1%29.name%0D%0A%0D%0A++++%24arquivos+%3D+Invoke-RestMethod+-Uri+%28%24baseUrl+%2B+%22%2F%22+%2B+%24ultima%29+-Headers+%24headers%0D%0A++++%24yamlFile+%3D+%24arquivos+%7C+Where-Object+%7B+%24_.name+-like+%22*.installer.yaml%22+%7D+%7C+Select-Object+-First+1%0D%0A++++%24conteudo+%3D+%28Invoke-WebRequest+-Uri+%24yamlFile.download_url+-Headers+%24headers+-UseBasicParsing%29.Content%0D%0A%0D%0A++++%24linhas+%3D+%24conteudo+-split+%22%60r%3F%60n%22+%7C+Where-Object+%7B+%24_+-match+%27%5E%5Cs*InstallerUrl%3A%5Cs*http%27+%7D%0D%0A++++%24urls+%3D+%24linhas+%7C+ForEach-Object+%7B+%28%24_+-replace+%27%5E%5Cs*InstallerUrl%3A%5Cs*%27%2C+%27%27%29.Trim%28%29+%7D%0D%0A%0D%0A++++%24selecionada+%3D+%24urls+%7C+Where-Object+%7B+%24_+-match+%24ArchFilter+%7D+%7C+Select-Object+-First+1%0D%0A++++if+%28-not+%24selecionada%29+%7B+%24selecionada+%3D+%24urls+%7C+Select-Object+-First+1+%7D%0D%0A++++return+%24selecionada%0D%0A%7D%0D%0A%0D%0Afunction+Test-ValidExe+%7B%0D%0A++++param%28%5Bstring%5D%24Path%2C+%5Bint64%5D%24MinBytes%29%0D%0A++++if+%28-not+%28Test-Path+%24Path%29%29+%7B+return+%24false+%7D%0D%0A++++if+%28%28Get-Item+%24Path%29.Length+-lt+%24MinBytes%29+%7B+return+%24false+%7D%0D%0A++++%24stream+%3D+%5BSystem.IO.File%5D%3A%3AOpenRead%28%24Path%29%0D%0A++++try+%7B%0D%0A++++++++%24b0+%3D+%24stream.ReadByte%28%29%0D%0A++++++++%24b1+%3D+%24stream.ReadByte%28%29%0D%0A++++++++return+%28%24b0+-eq+0x4D+-and+%24b1+-eq+0x5A%29%0D%0A++++%7D+finally+%7B%0D%0A++++++++%24stream.Close%28%29%0D%0A++++%7D%0D%0A%7D%0D%0A%0D%0A%23+1.+Brave+Browser%0D%0Atry+%7B%0D%0A++++Write-Output+%22%5B1%2F3%5D+Baixando+e+instalando+Brave+Browser...%22%0D%0A++++%24braveUrl+%3D+%22https%3A%2F%2F%22+%2B+%28%40%28%22brave-browser-downloads%22%2C+%22s3%22%2C+%22brave%22%2C+%22com%22%29+-join+%22.%22%29+%2B+%22%2Flatest%2Fbrave_installer-x64.exe%22%0D%0A++++%24braveExe+%3D+%22%24pastaTemp%5CBraveSetup.exe%22%0D%0A++++Invoke-WebRequest+-Uri+%24braveUrl+-OutFile+%24braveExe+-Headers+%24headers+-MaximumRedirection+10+-UseBasicParsing%0D%0A++++if+%28Test-ValidExe+-Path+%24braveExe+-MinBytes+50MB%29+%7B%0D%0A++++++++Start-Process+-FilePath+%24braveExe+-ArgumentList+%22%2D%2Dinstall%22%2C+%22%2D%2Dsilent%22%2C+%22%2D%2Dsystem-level%22+-WindowStyle+Hidden+-Wait%0D%0A++++++++Write-Output+%22%5B1%2F3%5D+Brave+Browser+concluido.%22%0D%0A++++%7D+else+%7B%0D%0A++++++++Write-Output+%22%5B1%2F3%5D+Falha+no+Brave%3A+arquivo+invalido.%22%0D%0A++++%7D%0D%0A%7D+catch+%7B%0D%0A++++Write-Output+%22%5B1%2F3%5D+Falha+no+Brave%3A+%24%28%24_.Exception.Message%29%22%0D%0A%7D%0D%0A%0D%0A%23+2.+Wise+Memory+Optimizer%0D%0Atry+%7B%0D%0A++++Write-Output+%22%5B2%2F3%5D+Baixando+e+instalando+Wise+Memory+Optimizer...%22%0D%0A++++%24wiseUrl+%3D+Get-ManifestUrl+-RelPath+%22manifests%2Fw%2FWiseCleaner%2FWiseMemoryOptimizer%22+-ArchFilter+%22.*%22%0D%0A++++%24wiseExe+%3D+%22%24pastaTemp%5CWMOSetup.exe%22%0D%0A++++Invoke-WebRequest+-Uri+%24wiseUrl+-OutFile+%24wiseExe+-Headers+%24headers+-MaximumRedirection+10+-UseBasicParsing%0D%0A++++if+%28Test-ValidExe+-Path+%24wiseExe+-MinBytes+2MB%29+%7B%0D%0A++++++++Start-Process+-FilePath+%24wiseExe+-ArgumentList+%22%2FVERYSILENT%22%2C+%22%2FSUPPRESSMSGBOXES%22%2C+%22%2FNORESTART%22%2C+%22%2FSP-%22+-WindowStyle+Hidden+-Wait%0D%0A++++++++Write-Output+%22%5B2%2F3%5D+Wise+Memory+Optimizer+concluido.%22%0D%0A++++%7D+else+%7B%0D%0A++++++++Write-Output+%22%5B2%2F3%5D+Falha+no+Wise+Memory+Optimizer%3A+arquivo+invalido.%22%0D%0A++++%7D%0D%0A%7D+catch+%7B%0D%0A++++Write-Output+%22%5B2%2F3%5D+Falha+no+Wise+Memory+Optimizer%3A+%24%28%24_.Exception.Message%29%22%0D%0A%7D%0D%0A%0D%0A%23+3.+Bitdefender+Antivirus+Free%0D%0Atry+%7B%0D%0A++++Write-Output+%22%5B3%2F3%5D+Baixando+e+instalando+Bitdefender+Antivirus+Free...%22%0D%0A++++%24bdUrl+%3D+Get-ManifestUrl+-RelPath+%22manifests%2Fb%2FBitdefender%2FBitdefender%22+-ArchFilter+%22.*%22%0D%0A++++%24bdExe+%3D+%22%24pastaTemp%5CBitdefenderSetup.exe%22%0D%0A++++Invoke-WebRequest+-Uri+%24bdUrl+-OutFile+%24bdExe+-Headers+%24headers+-MaximumRedirection+10+-UseBasicParsing%0D%0A++++if+%28Test-ValidExe+-Path+%24bdExe+-MinBytes+5MB%29+%7B%0D%0A++++++++Start-Process+-FilePath+%24bdExe+-ArgumentList+%22%2Fbdparams%22%2C+%22%2Fsilent%22+-WindowStyle+Hidden+-Wait%0D%0A++++++++Start-Sleep+-Seconds+5%0D%0A++++++++%24limiteTempo+%3D+%28Get-Date%29.AddMinutes%2810%29%0D%0A++++++++while+%28%28Get-Date%29+-lt+%24limiteTempo+-and+%28Get-Process+-Name+%22installer%22%2C%22BitdefenderSetup%22+-ErrorAction+SilentlyContinue+%7C+Where-Object+%7B+%24_.Path+-and+%28%24_.Path+-like+%22*Bitdefender*%22+-or+%24_.Path+-like+%22*SetupPosFormatacao*%22%29+%7D%29%29+%7B%0D%0A++++++++++++Start-Sleep+-Seconds+3%0D%0A++++++++%7D%0D%0A++++++++Write-Output+%22%5B3%2F3%5D+Bitdefender+Antivirus+Free+concluido.%22%0D%0A++++%7D+else+%7B%0D%0A++++++++Write-Output+%22%5B3%2F3%5D+Falha+no+Bitdefender%3A+arquivo+invalido.%22%0D%0A++++%7D%0D%0A%7D+catch+%7B%0D%0A++++Write-Output+%22%5B3%2F3%5D+Falha+no+Bitdefender%3A+%24%28%24_.Exception.Message%29%22%0D%0A%7D%0D%0A%0D%0Aif+%28Test-Path+%24pastaTemp%29+%7B%0D%0A++++Remove-Item+-Path+%24pastaTemp+-Recurse+-Force+-ErrorAction+SilentlyContinue%0D%0A%7D%0D%0A%0D%0AWrite-Output+%22Processo+finalizado.%22%0D%0AStart-Sleep+-Seconds+2%0D%0A%0D%0A%23+Traz+a+janela+%28PowerShell+classico+ou+Windows+Terminal%29+para+o+topo+acima+de+todas+as+outras+janelas%0D%0Atry+%7B%0D%0A++++if+%28-not+%28%5BSystem.Management.Automation.PSTypeName%5D%27WinTop%27%29.Type%29+%7B%0D%0A++++++++%24winCode+%3D+%22using+System%3B+using+System.Runtime.InteropServices%3B+public+class+WinTop+%7B+%5BDllImport%28%22%22kernel32.dll%22%22%29%5D+public+static+extern+IntPtr+GetConsoleWindow%28%29%3B+%5BDllImport%28%22%22user32.dll%22%22%29%5D+public+static+extern+bool+ShowWindow%28IntPtr+hWnd%2C+int+nCmdShow%29%3B+%5BDllImport%28%22%22user32.dll%22%22%29%5D+public+static+extern+bool+SetForegroundWindow%28IntPtr+hWnd%29%3B+%5BDllImport%28%22%22user32.dll%22%22%29%5D+public+static+extern+bool+SetWindowPos%28IntPtr+hWnd%2C+IntPtr+hWndInsertAfter%2C+int+X%2C+int+Y%2C+int+cx%2C+int+cy%2C+uint+uFlags%29%3B+%7D%22%0D%0A++++++++Add-Type+-TypeDefinition+%24winCode%0D%0A++++%7D%0D%0A%0D%0A++++%24hwnd+%3D+%28Get-Process+-Id+%24PID%29.MainWindowHandle%0D%0A++++if+%28%24hwnd+-eq+%5BIntPtr%5D%3A%3AZero+-and+%24env%3AWT_SESSION%29+%7B%0D%0A++++++++%24wt+%3D+Get-Process+-Name+%22WindowsTerminal%22+-ErrorAction+SilentlyContinue+%7C+Where-Object+%7B+%24_.MainWindowHandle+-ne+%5BIntPtr%5D%3A%3AZero+%7D+%7C+Select-Object+-First+1%0D%0A++++++++if+%28%24wt%29+%7B+%24hwnd+%3D+%24wt.MainWindowHandle+%7D%0D%0A++++%7D%0D%0A++++if+%28%24hwnd+-eq+%5BIntPtr%5D%3A%3AZero%29+%7B%0D%0A++++++++%24hwnd+%3D+%5BWinTop%5D%3A%3AGetConsoleWindow%28%29%0D%0A++++%7D%0D%0A%0D%0A++++if+%28%24hwnd+-ne+%5BIntPtr%5D%3A%3AZero%29+%7B%0D%0A++++++++%5BWinTop%5D%3A%3AShowWindow%28%24hwnd%2C+9%29+%7C+Out-Null%0D%0A++++++++%5BWinTop%5D%3A%3ASetWindowPos%28%24hwnd%2C+%5BIntPtr%5D%28-1%29%2C+0%2C+0%2C+0%2C+0%2C+0x0003%29+%7C+Out-Null%0D%0A++++++++%5BWinTop%5D%3A%3ASetForegroundWindow%28%24hwnd%29+%7C+Out-Null%0D%0A++++%7D%0D%0A%7D+catch+%7B%7D%0D%0A%0D%0A%23+Encerramento+elegante+%282+segundos+piscando+em+negrito+e+fecha+a+janela%29%0D%0A%24largura+%3D+74%0D%0Atry+%7B+%24largura+%3D+%5BMath%5D%3A%3AMax%2866%2C+%24Host.UI.RawUI.WindowSize.Width%29+%7D+catch+%7B%7D%0D%0A%24frase+%3D+%22TH+TE+DESEJA+UM+BOM+PROVEITO+DO+SISTEMA+E+DO+SEU+HARDWARE%22%0D%0A%24borda+%3D+%22%3D%22+*+%28%24frase.Length+%2B+8%29%0D%0A%24padBorda+%3D+%22+%22+*+%5BMath%5D%3A%3AMax%280%2C+%5BMath%5D%3A%3AFloor%28%28%24largura+-+%24borda.Length%29+%2F+2%29%29%0D%0A%24padFrase+%3D+%22+%22+*+%5BMath%5D%3A%3AMax%280%2C+%5BMath%5D%3A%3AFloor%28%28%24largura+-+%24frase.Length%29+%2F+2%29%29%0D%0A%0D%0A%24suportaAnsi+%3D+%5Bbool%5D%24env%3AWT_SESSION%0D%0Atry+%7B+if+%28%24Host.UI.SupportsVirtualTerminal%29+%7B+%24suportaAnsi+%3D+%24true+%7D+%7D+catch+%7B%7D%0D%0A%24bOn+%3D+if+%28%24suportaAnsi%29+%7B+%22%24%28%5Bchar%5D27%29%5B1m%22+%7D+else+%7B+%22%22+%7D%0D%0A%24bOff+%3D+if+%28%24suportaAnsi%29+%7B+%22%24%28%5Bchar%5D27%29%5B0m%22+%7D+else+%7B+%22%22+%7D%0D%0A%0D%0Afor+%28%24i+%3D+0%3B+%24i+-lt+4%3B+%24i%2B%2B%29+%7B%0D%0A++++Clear-Host%0D%0A++++Write-Host+%22%60n%60n%22%0D%0A++++Write-Host+%22%24padBorda%24borda%22+-ForegroundColor+DarkCyan%0D%0A++++Write-Host+%22%22%0D%0A++++if+%28%24i+%25+2+-eq+0%29+%7B%0D%0A++++++++Write-Host+%22%24padFrase%24bOn%24frase%24bOff%22+-ForegroundColor+White%0D%0A++++%7D+else+%7B%0D%0A++++++++Write-Host+%22%24padFrase%24bOn%24frase%24bOff%22+-ForegroundColor+Cyan%0D%0A++++%7D%0D%0A++++Write-Host+%22%22%0D%0A++++Write-Host+%22%24padBorda%24borda%22+-ForegroundColor+DarkCyan%0D%0A++++Start-Sleep+-Milliseconds+500%0D%0A%7D%0D%0A%0D%0Aexit&FirstLogonScriptType2=Ps1&UserOnceScript0=%24isAdmin+%3D+%28%5BSecurity.Principal.WindowsPrincipal%5D%5BSecurity.Principal.WindowsIdentity%5D%3A%3AGetCurrent%28%29%29.IsInRole%28%5BSecurity.Principal.WindowsBuiltInRole%5D%3A%3AAdministrator%29%0D%0Aif+%28-not+%24isAdmin%29+%7B%0D%0A++++Write-Warning+%22Execute+o+PowerShell+como+Administrador+para+instalar+drivers.%22%0D%0A++++return%0D%0A%7D%0D%0A%0D%0A%24suportaAnsi+%3D+%5Bbool%5D%24env%3AWT_SESSION%0D%0Atry+%7B+if+%28%24Host.UI.SupportsVirtualTerminal%29+%7B+%24suportaAnsi+%3D+%24true+%7D+%7D+catch+%7B%7D%0D%0A%0D%0Afunction+Show-ProgressoDriver+%7B%0D%0A++++param%28%5Bint%5D%24Percentual%2C+%5Bstring%5D%24Status%29%0D%0A++++%24p+%3D+%5BMath%5D%3A%3AMax%280%2C+%5BMath%5D%3A%3AMin%28100%2C+%24Percentual%29%29%0D%0A++++Write-Progress+-Activity+%22Instalador+Automatico+de+Drivers+%28Realtek+%2F+Audio+%2F+Rede%29%22+-Status+%22%24p%25+-+%24Status%22+-PercentComplete+%24p%0D%0A%0D%0A++++%24textoPct+%3D+%22%5B%24p%25%5D%22%0D%0A++++if+%28%24suportaAnsi%29+%7B%0D%0A++++++++%24esc+%3D+%5Bchar%5D27%0D%0A++++++++if+%28%24p+-le+20%29+%7B%0D%0A++++++++++++%24corAnsi+%3D+%22%24esc%5B1%3B38%3B2%3B235%3B65%3B65m%22%0D%0A++++++++%7D+elseif+%28%24p+-le+60%29+%7B%0D%0A++++++++++++%24corAnsi+%3D+%22%24esc%5B1%3B38%3B2%3B70%3B145%3B255m%22%0D%0A++++++++%7D+elseif+%28%24p+-le+80%29+%7B%0D%0A++++++++++++%24corAnsi+%3D+%22%24esc%5B1%3B38%3B2%3B0%3B210%3B200m%22%0D%0A++++++++%7D+else+%7B%0D%0A++++++++++++%24fator+%3D+%28%24p+-+80%29+%2F+20.0%0D%0A++++++++++++%24r+%3D+%5Bint%5D%5BMath%5D%3A%3ARound%280+%2B+%2840+*+%24fator%29%29%0D%0A++++++++++++%24g+%3D+%5Bint%5D%5BMath%5D%3A%3ARound%28210+%2B+%2845+*+%24fator%29%29%0D%0A++++++++++++%24b+%3D+%5Bint%5D%5BMath%5D%3A%3ARound%28200+-+%28120+*+%24fator%29%29%0D%0A++++++++++++%24corAnsi+%3D+%22%24esc%5B1%3B38%3B2%3B%24r%3B%24g%3B%24b%60m%22%0D%0A++++++++%7D%0D%0A++++++++%24reset+%3D+%22%24esc%5B0m%22%0D%0A++++++++Write-Host+%22%24corAnsi%24textoPct%24reset+%22+-NoNewline%0D%0A++++++++Write-Host+%24Status%0D%0A++++%7D+else+%7B%0D%0A++++++++%24corConsole+%3D+if+%28%24p+-le+20%29+%7B+%22Red%22+%7D%0D%0A++++++++++++++++++++++elseif+%28%24p+-le+60%29+%7B+%22Blue%22+%7D%0D%0A++++++++++++++++++++++elseif+%28%24p+-le+80%29+%7B+%22Cyan%22+%7D%0D%0A++++++++++++++++++++++elseif+%28%24p+-le+90%29+%7B+%22DarkGreen%22+%7D%0D%0A++++++++++++++++++++++else+%7B+%22Green%22+%7D%0D%0A++++++++Write-Host+%22%24textoPct+%22+-ForegroundColor+%24corConsole+-NoNewline%0D%0A++++++++Write-Host+%24Status%0D%0A++++%7D%0D%0A%7D%0D%0A%0D%0AShow-ProgressoDriver+-Percentual+5+-Status+%22Desbloqueando+dispositivos+e+re-escaneando+hardware...%22%0D%0A%0D%0A%23+1.+Remove+qualquer+bloqueio+de+instalacao+de+dispositivo+e+libera+o+Windows+Update%0D%0ARemove-Item+-Path+%22HKLM%3A%5CSOFTWARE%5CPolicies%5CMicrosoft%5CWindows%5CDeviceInstall%5CRestrictions%22+-Recurse+-Force+-ErrorAction+SilentlyContinue%0D%0A%24wuPolicy+%3D+%22HKLM%3A%5CSOFTWARE%5CPolicies%5CMicrosoft%5CWindows%5CWindowsUpdate%22%0D%0Aif+%28Test-Path+%24wuPolicy%29+%7B%0D%0A++++Remove-ItemProperty+-Path+%24wuPolicy+-Name+%22DoNotConnectToWindowsUpdateInternetLocations%22%2C+%22WUServer%22%2C+%22WUStatusServer%22+-ErrorAction+SilentlyContinue%0D%0A%7D%0D%0Aif+%28Test-Path+%22%24wuPolicy%5CAU%22%29+%7B%0D%0A++++Set-ItemProperty+-Path+%22%24wuPolicy%5CAU%22+-Name+%22UseWUServer%22+-Value+0+-ErrorAction+SilentlyContinue%0D%0A%7D%0D%0A%0D%0A%26+pnputil.exe+%2Fscan-devices+%7C+Out-Null%0D%0A%0D%0Aforeach+%28%24svc+in+%40%28%22BITS%22%2C+%22wuauserv%22%29%29+%7B%0D%0A++++Set-Service+-Name+%24svc+-StartupType+Manual+-ErrorAction+SilentlyContinue%0D%0A++++Start-Service+-Name+%24svc+-ErrorAction+SilentlyContinue%0D%0A%7D%0D%0A%0D%0A%24session+%3D+%24null%0D%0A%24driversAlvo+%3D+%24null%0D%0A%24instalouAlgoOnline+%3D+%24false%0D%0A%0D%0Atry+%7B%0D%0A++++Show-ProgressoDriver+-Percentual+20+-Status+%22Buscando+drivers+oficiais+no+catalogo+%28Audio%2C+LAN+e+Rede%29...%22%0D%0A%0D%0A++++%24session+%3D+New-Object+-ComObject+Microsoft.Update.Session%0D%0A++++%24searcher+%3D+%24session.CreateUpdateSearcher%28%29%0D%0A++++%24searcher.ServerSelection+%3D+2%0D%0A++++%24resultado+%3D+%24searcher.Search%28%22IsInstalled%3D0+and+Type%3D%27Driver%27%22%29%0D%0A%0D%0A++++Show-ProgressoDriver+-Percentual+35+-Status+%22Filtrando+dispositivos+%28prioridade+Realtek%29...%22%0D%0A%0D%0A++++%24driversAlvo+%3D+New-Object+-ComObject+Microsoft.Update.UpdateColl%0D%0A%0D%0A++++foreach+%28%24update+in+%24resultado.Updates%29+%7B%0D%0A++++++++%24titulo+%3D+%5Bstring%5D%24update.Title%0D%0A++++++++%24fabricante+%3D+%22%22%0D%0A++++++++%24classe+%3D+%22%22%0D%0A++++++++try+%7B+%24fabricante+%3D+%5Bstring%5D%24update.DriverManufacturer+%7D+catch+%7B%7D%0D%0A++++++++try+%7B+%24classe+%3D+%5Bstring%5D%24update.DriverClass+%7D+catch+%7B%7D%0D%0A%0D%0A++++++++%24ehCategoriaAlvo+%3D+%28%24classe+-match+%22MEDIA%7CNET%7CAudio%7CNetwork%22%29+-or+%28%24titulo+-match+%22Audio%7CHigh+Definition%7CEthernet%7CPCIe%7CGBE%7CLAN%7CWireless%7CWLAN%7CWi-Fi%7CNetwork%22%29%0D%0A++++++++%24ehRealtek+%3D+%28%24fabricante+-match+%22Realtek%22%29+-or+%28%24titulo+-match+%22Realtek%22%29%0D%0A%0D%0A++++++++if+%28%24ehCategoriaAlvo+-and+%28%24ehRealtek+-or+%24classe+-match+%22MEDIA%7CNET%22%29%29+%7B%0D%0A++++++++++++if+%28-not+%24update.EulaAccepted%29+%7B%0D%0A++++++++++++++++%24update.AcceptEula%28%29%0D%0A++++++++++++%7D%0D%0A++++++++++++Write-Output+%22++-%3E+Encontrado+no+catalogo%3A+%24titulo%22%0D%0A++++++++++++%24driversAlvo.Add%28%24update%29+%7C+Out-Null%0D%0A++++++++%7D%0D%0A++++%7D%0D%0A%0D%0A++++%24total+%3D+%24driversAlvo.Count%0D%0A++++if+%28%24total+-gt+0%29+%7B%0D%0A++++++++for+%28%24i+%3D+0%3B+%24i+-lt+%24total%3B+%24i%2B%2B%29+%7B%0D%0A++++++++++++%24item+%3D+%24driversAlvo.Item%28%24i%29%0D%0A++++++++++++%24pctDownload+%3D+40+%2B+%5Bint%5D%28%28%24i+%2F+%24total%29+*+25%29%0D%0A++++++++++++Show-ProgressoDriver+-Percentual+%24pctDownload+-Status+%22Baixando+%28%24%28%24i+%2B+1%29%2F%24total%29%3A+%24%28%24item.Title%29%22%0D%0A%0D%0A++++++++++++%24colecaoUnica+%3D+New-Object+-ComObject+Microsoft.Update.UpdateColl%0D%0A++++++++++++%24colecaoUnica.Add%28%24item%29+%7C+Out-Null%0D%0A%0D%0A++++++++++++%24downloader+%3D+%24session.CreateUpdateDownloader%28%29%0D%0A++++++++++++%24downloader.Updates+%3D+%24colecaoUnica%0D%0A++++++++++++try+%7B+%24downloader.Priority+%3D+3+%7D+catch+%7B%7D%0D%0A++++++++++++%24downloader.Download%28%29+%7C+Out-Null%0D%0A%0D%0A++++++++++++%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24colecaoUnica%29+%7C+Out-Null%0D%0A++++++++++++%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24item%29+%7C+Out-Null%0D%0A++++++++%7D%0D%0A%0D%0A++++++++for+%28%24i+%3D+0%3B+%24i+-lt+%24total%3B+%24i%2B%2B%29+%7B%0D%0A++++++++++++%24item+%3D+%24driversAlvo.Item%28%24i%29%0D%0A++++++++++++if+%28-not+%24item.IsDownloaded%29+%7B%0D%0A++++++++++++++++%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24item%29+%7C+Out-Null%0D%0A++++++++++++++++continue%0D%0A++++++++++++%7D%0D%0A%0D%0A++++++++++++%24pctInstall+%3D+65+%2B+%5Bint%5D%28%28%24i+%2F+%24total%29+*+20%29%0D%0A++++++++++++Show-ProgressoDriver+-Percentual+%24pctInstall+-Status+%22Instalando+%28%24%28%24i+%2B+1%29%2F%24total%29%3A+%24%28%24item.Title%29%22%0D%0A%0D%0A++++++++++++%24colecaoUnica+%3D+New-Object+-ComObject+Microsoft.Update.UpdateColl%0D%0A++++++++++++%24colecaoUnica.Add%28%24item%29+%7C+Out-Null%0D%0A%0D%0A++++++++++++%24installer+%3D+%24session.CreateUpdateInstaller%28%29%0D%0A++++++++++++%24installer.Updates+%3D+%24colecaoUnica%0D%0A++++++++++++try+%7B+%24installer.IsForced+%3D+%24true+%7D+catch+%7B%7D%0D%0A++++++++++++%24installResult+%3D+%24installer.Install%28%29%0D%0A%0D%0A++++++++++++if+%28%24installResult.ResultCode+-in+2%2C+3%29+%7B%0D%0A++++++++++++++++%24instalouAlgoOnline+%3D+%24true%0D%0A++++++++++++%7D%0D%0A++++++++++++%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24colecaoUnica%29+%7C+Out-Null%0D%0A++++++++++++%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24item%29+%7C+Out-Null%0D%0A++++++++%7D%0D%0A++++%7D%0D%0A%7D+catch+%7B%0D%0A++++Write-Output+%22Aviso+na+consulta+online%3A+%24%28%24_.Exception.Message%29%22%0D%0A%7D+finally+%7B%0D%0A++++if+%28%24driversAlvo%29+%7B+%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24driversAlvo%29+%7C+Out-Null+%7D%0D%0A++++if+%28%24session%29+%7B+%5BSystem.Runtime.InteropServices.Marshal%5D%3A%3AReleaseComObject%28%24session%29+%7C+Out-Null+%7D%0D%0A%7D%0D%0A%0D%0A%23+2.+Fallback%3A+Se+ainda+houver+dispositivos+de+Audio%2FRede+sem+driver+%28ex%3A+VM+ou+hardware+generico%29%2C+restaura+do+WinSxS%0D%0A%24semDriver+%3D+Get-PnpDevice+-ErrorAction+SilentlyContinue+%7C+Where-Object+%7B%0D%0A++++%28%24_.Status+-ne+%27OK%27%29+-and+%28%24_.Class+-in+%40%28%27MEDIA%27%2C+%27Net%27%2C+%27Unknown%27%29+-or+%24_.FriendlyName+-match+%27Audio%7CSom%7CMultimedia%7CEthernet%7CNetwork%7CRede%7CControlador%27%29%0D%0A%7D%0D%0A%0D%0Aif+%28%24semDriver%29+%7B%0D%0A++++Show-ProgressoDriver+-Percentual+90+-Status+%22Restaurando+drivers+base+para+dispositivos+sem+driver...%22%0D%0A++++%24infsWinSxS+%3D+Get-ChildItem+-Path+%22%24env%3Awindir%5CWinSxS%22+-Recurse+-Filter+%22*.inf%22+-ErrorAction+SilentlyContinue+%7C+Where-Object+%7B%0D%0A++++++++%24_.Name+-match+%22%5E%28hdaudio%7Chdaudbus%7Cwdmaudio%7Cusbaudio%7Cac97intc%7Cichaud%7Cnetrtwlane%7Cnetwtw%7Ce1d%7Ce1r%29%5C.inf%24%22%0D%0A++++%7D%0D%0A++++foreach+%28%24inf+in+%24infsWinSxS%29+%7B%0D%0A++++++++%26+pnputil.exe+%2Fadd-driver+%22%24%28%24inf.FullName%29%22+%2Finstall+2%3E%24null+%7C+Out-Null%0D%0A++++%7D%0D%0A++++%26+pnputil.exe+%2Fscan-devices+%7C+Out-Null%0D%0A%7D%0D%0A%0D%0AShow-ProgressoDriver+-Percentual+100+-Status+%22Processo+de+drivers+finalizado%21%22%0D%0AWrite-Progress+-Activity+%22Instalador+Automatico+de+Drivers+%28Realtek+%2F+Audio+%2F+Rede%29%22+-Completed&UserOnceScriptType0=Ps1&AppLockerMode=Skip-->
+	<settings pass="offlineServicing"></settings>
+	<settings pass="windowsPE">
+		<component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+			<UILanguage>pt-BR</UILanguage>
+		</component>
+		<component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+			<UserData>
+				<ProductKey>
+					<Key>VK7JG-NPHTM-C97JM-9MPGT-3V66T</Key>
+					<WillShowUI>OnError</WillShowUI>
+				</ProductKey>
+				<AcceptEula>true</AcceptEula>
+			</UserData>
+			<UseConfigurationSet>false</UseConfigurationSet>
+		</component>
+	</settings>
+	<settings pass="generalize"></settings>
+	<settings pass="specialize">
+		<component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+			<ComputerName>Desktop-1705</ComputerName>
+		</component>
+		<component name="Microsoft-Windows-Deployment" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+			<RunSynchronous>
+				<RunSynchronousCommand wcm:action="add">
+					<Order>1</Order>
+					<Path>powershell.exe -WindowStyle "Hidden" -NoProfile -Command "$xml = [xml]::new(); $xml.Load('C:\Windows\Panther\unattend.xml'); $sb = [scriptblock]::Create( $xml.unattend.Extensions.ExtractScript ); Invoke-Command -ScriptBlock $sb -ArgumentList $xml;"</Path>
+				</RunSynchronousCommand>
+				<RunSynchronousCommand wcm:action="add">
+					<Order>2</Order>
+					<Path>powershell.exe -WindowStyle "Hidden" -ExecutionPolicy "Unrestricted" -NoProfile -File "C:\Windows\Setup\Scripts\Specialize.ps1"</Path>
+				</RunSynchronousCommand>
+				<RunSynchronousCommand wcm:action="add">
+					<Order>3</Order>
+					<Path>reg.exe load "HKU\DefaultUser" "C:\Users\Default\NTUSER.DAT"</Path>
+				</RunSynchronousCommand>
+				<RunSynchronousCommand wcm:action="add">
+					<Order>4</Order>
+					<Path>powershell.exe -WindowStyle "Hidden" -ExecutionPolicy "Unrestricted" -NoProfile -File "C:\Windows\Setup\Scripts\DefaultUser.ps1"</Path>
+				</RunSynchronousCommand>
+				<RunSynchronousCommand wcm:action="add">
+					<Order>5</Order>
+					<Path>reg.exe unload "HKU\DefaultUser"</Path>
+				</RunSynchronousCommand>
+			</RunSynchronous>
+		</component>
+	</settings>
+	<settings pass="auditSystem"></settings>
+	<settings pass="auditUser"></settings>
+	<settings pass="oobeSystem">
+		<component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+			<InputLocale>0416:00010416</InputLocale>
+			<SystemLocale>pt-BR</SystemLocale>
+			<UILanguage>pt-BR</UILanguage>
+			<UserLocale>pt-BR</UserLocale>
+		</component>
+		<component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+			<UserAccounts>
+				<LocalAccounts>
+					<LocalAccount wcm:action="add">
+						<Name>Silva</Name>
+						<DisplayName>SilvaFlx7</DisplayName>
+						<Group>Administrators</Group>
+						<Password>
+							<Value></Value>
+							<PlainText>true</PlainText>
+						</Password>
+					</LocalAccount>
+				</LocalAccounts>
+			</UserAccounts>
+			<AutoLogon>
+				<Username>Silva</Username>
+				<Enabled>true</Enabled>
+				<LogonCount>1</LogonCount>
+				<Password>
+					<Value></Value>
+					<PlainText>true</PlainText>
+				</Password>
+			</AutoLogon>
+			<OOBE>
+				<ProtectYourPC>3</ProtectYourPC>
+				<HideEULAPage>true</HideEULAPage>
+				<HideWirelessSetupInOOBE>false</HideWirelessSetupInOOBE>
+				<HideOnlineAccountScreens>false</HideOnlineAccountScreens>
+			</OOBE>
+			<FirstLogonCommands>
+				<SynchronousCommand wcm:action="add">
+					<Order>1</Order>
+					<CommandLine>powershell.exe -WindowStyle "Hidden" -ExecutionPolicy "Unrestricted" -NoProfile -File "C:\Windows\Setup\Scripts\FirstLogon.ps1"</CommandLine>
+				</SynchronousCommand>
+			</FirstLogonCommands>
+		</component>
+	</settings>
+	<Extensions xmlns="https://schneegans.de/windows/unattend-generator/">
+		<Build>
+			<Commit>
+				<Hash>c112aa81e5d35fe06b5c57f7fa09aeb112a9d456</Hash>
+				<GitHubUrl>https://github.com/cschneegans/unattend-generator/commit/c112aa81e5d35fe06b5c57f7fa09aeb112a9d456</GitHubUrl>
+			</Commit>
+		</Build>
+		<ExtractScript>
+param(
+    [xml] $Document
+);
+
+foreach( $file in $Document.unattend.Extensions.File ) {
+    $path = [System.Environment]::ExpandEnvironmentVariables( $file.GetAttribute( 'path' ) );
+    mkdir -Path( $path | Split-Path -Parent ) -ErrorAction 'SilentlyContinue';
+    $encoding = switch( [System.IO.Path]::GetExtension( $path ) ) {
+        { $_ -in '.ps1', '.xml' } { [System.Text.Encoding]::UTF8; }
+        { $_ -in '.reg', '.vbs', '.js' } { [System.Text.UnicodeEncoding]::new( $false, $true ); }
+        default { [System.Text.Encoding]::Default; }
+    };
+    $bytes = $encoding.GetPreamble() + $encoding.GetBytes( $file.InnerText.Trim() );
+    [System.IO.File]::WriteAllBytes( $path, $bytes );
+}
+		</ExtractScript>
+		<File path="C:\Windows\Setup\Scripts\RemovePackage.ps1">
+$selectors = @(
+	'Microsoft.Microsoft3DViewer';
+	'Microsoft.BingSearch';
+	'Microsoft.WindowsCamera';
+	'Clipchamp.Clipchamp';
+	'Microsoft.Copilot';
+	'Microsoft.549981C3F5F10';
+	'Microsoft.Windows.DevHome';
+	'MicrosoftCorporationII.MicrosoftFamily';
+	'Microsoft.WindowsFeedbackHub';
+	'Microsoft.GetHelp';
+	'Microsoft.Getstarted';
+	'microsoft.windowscommunicationsapps';
+	'Microsoft.WindowsMaps';
+	'Microsoft.MixedReality.Portal';
+	'Microsoft.BingNews';
+	'Microsoft.MicrosoftOfficeHub';
+	'Microsoft.Office.OneNote';
+	'Microsoft.Paint';
+	'Microsoft.MSPaint';
+	'Microsoft.People';
+	'Microsoft.PowerAutomateDesktop';
+	'MicrosoftCorporationII.QuickAssist';
+	'Microsoft.SkypeApp';
+	'Microsoft.ScreenSketch';
+	'Microsoft.MicrosoftSolitaireCollection';
+	'Microsoft.MicrosoftStickyNotes';
+	'MicrosoftTeams';
+	'MSTeams';
+	'Microsoft.Todos';
+	'Microsoft.WindowsSoundRecorder';
+	'Microsoft.Wallet';
+	'Microsoft.Xbox.TCUI';
+	'Microsoft.XboxApp';
+	'Microsoft.XboxGameOverlay';
+	'Microsoft.XboxGamingOverlay';
+	'Microsoft.XboxIdentityProvider';
+	'Microsoft.XboxSpeechToTextOverlay';
+	'Microsoft.GamingApp';
+	'Microsoft.YourPhone';
+	'Microsoft.ZuneMusic';
+	'Microsoft.ZuneVideo';
+);
+$getCommand = {
+  Get-AppxProvisionedPackage -Online;
+};
+$filterCommand = {
+  $_.DisplayName -eq $selector;
+};
+$removeCommand = {
+  [CmdletBinding()]
+  param(
+    [Parameter( Mandatory, ValueFromPipeline )]
+    $InputObject
+  );
+  process {
+    $InputObject | Remove-AppxProvisionedPackage -AllUsers -Online -ErrorAction 'Continue';
+  }
+};
+$type = 'Package';
+$installed = &amp; $getCommand;
+foreach( $selector in $selectors ) {
+	$result = [ordered] @{
+		Selector = $selector;
+	};
+	if( $found = $installed | Where-Object -FilterScript $filterCommand ) {
+		$result.Output = $found | &amp; $removeCommand;
+		if( $? ) {
+			$result.Message = "${type} removed.";
+		} else {
+			$result.Message = "${type} not removed.";
+			$result.Error = $Error[0];
+		}
+	} else {
+		$result.Message = "${type} not installed.";
+	}
+	$result | ConvertTo-Json -Depth 3 -Compress;
+}
+		</File>
+		<File path="C:\Windows\Setup\Scripts\RemoveCapability.ps1">
+$selectors = @(
+	'Language.Handwriting';
+	'MathRecognizer';
+	'OneCoreUAP.OneSync';
+	'OpenSSH.Client';
+	'Microsoft.Windows.MSPaint';
+	'App.Support.QuickAssist';
+	'Microsoft.Windows.SnippingTool';
+	'Language.Speech';
+	'Language.TextToSpeech';
+	'App.StepsRecorder';
+	'Hello.Face.18967';
+	'Hello.Face.Migration.18967';
+	'Hello.Face.20134';
+	'Media.WindowsMediaPlayer';
+	'Microsoft.Windows.WordPad';
+);
+$getCommand = {
+  Get-WindowsCapability -Online | Where-Object -Property 'State' -NotIn -Value @(
+    'NotPresent';
+    'Removed';
+  );
+};
+$filterCommand = {
+  ($_.Name -split '~')[0] -eq $selector;
+};
+$removeCommand = {
+  [CmdletBinding()]
+  param(
+    [Parameter( Mandatory, ValueFromPipeline )]
+    $InputObject
+  );
+  process {
+    $InputObject | Remove-WindowsCapability -Online -ErrorAction 'Continue';
+  }
+};
+$type = 'Capability';
+$installed = &amp; $getCommand;
+foreach( $selector in $selectors ) {
+	$result = [ordered] @{
+		Selector = $selector;
+	};
+	if( $found = $installed | Where-Object -FilterScript $filterCommand ) {
+		$result.Output = $found | &amp; $removeCommand;
+		if( $? ) {
+			$result.Message = "${type} removed.";
+		} else {
+			$result.Message = "${type} not removed.";
+			$result.Error = $Error[0];
+		}
+	} else {
+		$result.Message = "${type} not installed.";
+	}
+	$result | ConvertTo-Json -Depth 3 -Compress;
+}
+		</File>
+		<File path="C:\Windows\Setup\Scripts\RemoveFeature.ps1">
+$selectors = @(
+	'Microsoft-RemoteDesktopConnection';
+	'Recall';
+	'Microsoft-SnippingTool';
+);
+$getCommand = {
+  Get-WindowsOptionalFeature -Online | Where-Object -Property 'State' -NotIn -Value @(
+    'Disabled';
+    'DisabledWithPayloadRemoved';
+  );
+};
+$filterCommand = {
+  $_.FeatureName -eq $selector;
+};
+$removeCommand = {
+  [CmdletBinding()]
+  param(
+    [Parameter( Mandatory, ValueFromPipeline )]
+    $InputObject
+  );
+  process {
+    $InputObject | Disable-WindowsOptionalFeature -Online -Remove -NoRestart -ErrorAction 'Continue';
+  }
+};
+$type = 'Feature';
+$installed = &amp; $getCommand;
+foreach( $selector in $selectors ) {
+	$result = [ordered] @{
+		Selector = $selector;
+	};
+	if( $found = $installed | Where-Object -FilterScript $filterCommand ) {
+		$result.Output = $found | &amp; $removeCommand;
+		if( $? ) {
+			$result.Message = "${type} removed.";
+		} else {
+			$result.Message = "${type} not removed.";
+			$result.Error = $Error[0];
+		}
+	} else {
+		$result.Message = "${type} not installed.";
+	}
+	$result | ConvertTo-Json -Depth 3 -Compress;
+}
+		</File>
+		<File path="C:\Users\Default\AppData\Local\Microsoft\Windows\Shell\LayoutModification.xml">
+&lt;LayoutModificationTemplate Version="1" xmlns="http://schemas.microsoft.com/Start/2014/LayoutModification"&gt;
+	&lt;LayoutOptions StartTileGroupCellWidth="6" /&gt;
+	&lt;DefaultLayoutOverride&gt;
+		&lt;StartLayoutCollection&gt;
+			&lt;StartLayout GroupCellWidth="6" xmlns="http://schemas.microsoft.com/Start/2014/FullDefaultLayout" /&gt;
+		&lt;/StartLayoutCollection&gt;
+	&lt;/DefaultLayoutOverride&gt;
+&lt;/LayoutModificationTemplate&gt;
+		</File>
+		<File path="C:\Windows\Setup\Scripts\SetColorTheme.ps1">
+$lightThemeSystem = 0;
+$lightThemeApps = 0;
+$accentColorOnStart = 1;
+$enableTransparency = 0;
+$htmlAccentColor = '#FF0000';
+&amp; {
+	$params = @{
+		LiteralPath = 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize';
+		Force = $true;
+		Type = 'DWord';
+	};
+	Set-ItemProperty @params -Name 'SystemUsesLightTheme' -Value $lightThemeSystem;
+	Set-ItemProperty @params -Name 'AppsUseLightTheme' -Value $lightThemeApps;
+	Set-ItemProperty @params -Name 'ColorPrevalence' -Value $accentColorOnStart;
+	Set-ItemProperty @params -Name 'EnableTransparency' -Value $enableTransparency;
+};
+&amp; {
+	Add-Type -AssemblyName 'System.Drawing';
+	$accentColor = [System.Drawing.ColorTranslator]::FromHtml( $htmlAccentColor );
+
+	function ConvertTo-DWord {
+		param(
+			[System.Drawing.Color]
+			$Color
+		);
+						
+		[byte[]] $bytes = @(
+			$Color.R;
+			$Color.G;
+			$Color.B;
+			$Color.A;
+		);
+		return [System.BitConverter]::ToUInt32( $bytes, 0); 
+	}
+
+	$startColor = [System.Drawing.Color]::FromArgb( 0xD2, $accentColor );
+	Set-ItemProperty -LiteralPath 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent' -Name 'StartColorMenu' -Value( ConvertTo-DWord -Color $accentColor ) -Type 'DWord' -Force;
+	Set-ItemProperty -LiteralPath 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent' -Name 'AccentColorMenu' -Value( ConvertTo-DWord -Color $accentColor ) -Type 'DWord' -Force;
+	Set-ItemProperty -LiteralPath 'Registry::HKCU\Software\Microsoft\Windows\DWM' -Name 'AccentColor' -Value( ConvertTo-DWord -Color $accentColor ) -Type 'DWord' -Force;
+	$params = @{
+		LiteralPath = 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent';
+		Name = 'AccentPalette';
+	};
+	$palette = Get-ItemPropertyValue @params;
+	$index = 20;
+	$palette[ $index++ ] = $accentColor.R;
+	$palette[ $index++ ] = $accentColor.G;
+	$palette[ $index++ ] = $accentColor.B;
+	$palette[ $index++ ] = $accentColor.A;
+	Set-ItemProperty @params -Value $palette -Type 'Binary' -Force;
+};
+		</File>
+		<File path="C:\Windows\Setup\Scripts\GetWallpaper.ps1">
+$ImagePath = "D:\modify\watermark\wallpaper.png"
+
+# Estilo: 0 = Centralizado, 2 = Esticado, 6 = Ajustar, 10 = Preencher
+$Style = "10"
+
+if (-not (Test-Path -Path $ImagePath)) {
+    Write-Error "Arquivo de imagem n&#xE3;o encontrado: $ImagePath"
+    exit 1
+}
+
+$ResolvedPath = (Resolve-Path -Path $ImagePath).Path
+$DesktopReg = "HKCU:\Control Panel\Desktop"
+
+Set-ItemProperty -Path $DesktopReg -Name "WallpaperStyle" -Value $Style
+Set-ItemProperty -Path $DesktopReg -Name "TileWallpaper" -Value "0"
+Set-ItemProperty -Path $DesktopReg -Name "Wallpaper" -Value $ResolvedPath
+
+$Signature = @"
+using System;
+using System.Runtime.InteropServices;
+
+public class Wallpaper {
+    [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Auto)]
+    public static extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni);
+}
+"@
+
+Add-Type -TypeDefinition $Signature -ErrorAction SilentlyContinue
+
+$SPI_SETDESKWALLPAPER = 0x0014
+$SPIF_UPDATEINIFILE   = 0x01
+$SPIF_SENDCHANGE      = 0x02
+
+[Wallpaper]::SystemParametersInfo($SPI_SETDESKWALLPAPER, 0, $ResolvedPath, ($SPIF_UPDATEINIFILE -bor $SPIF_SENDCHANGE)) | Out-Null
+		</File>
+		<File path="C:\Windows\Setup\Scripts\SetWallpaper.ps1">
+Add-Type -TypeDefinition '
+	using System.Drawing;
+	using System.Runtime.InteropServices;
+	
+	public static class WallpaperSetter {
+		[DllImport("user32.dll")]
+		private static extern bool SetSysColors(
+			int cElements, 
+			int[] lpaElements,
+			int[] lpaRgbValues
+		);
+
+		[DllImport("user32.dll")]
+		private static extern bool SystemParametersInfo(
+			uint uiAction,
+			uint uiParam,
+			string pvParam,
+			uint fWinIni
+		);
+
+		public static void SetDesktopBackground(Color color) {
+			SystemParametersInfo(20, 0, "", 0);
+			SetSysColors(1, new int[] { 1 }, new int[] { ColorTranslator.ToWin32(color) });
+		}
+
+		public static void SetDesktopImage(string file) {
+			SystemParametersInfo(20, 0, file, 0);
+		}
+	}
+' -ReferencedAssemblies 'System.Drawing';
+
+function Set-WallpaperColor {
+	param(
+		[string]
+		$HtmlColor
+	);
+
+	$color = [System.Drawing.ColorTranslator]::FromHtml( $HtmlColor );
+	[WallpaperSetter]::SetDesktopBackground( $color );
+	Set-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers' -Name 'BackgroundType' -Type 'DWord' -Value 1 -Force;
+	Set-ItemProperty -Path 'Registry::HKCU\Control Panel\Desktop' -Name 'WallPaper' -Type 'String' -Value '' -Force;
+	Set-ItemProperty -Path 'Registry::HKCU\Control Panel\Colors' -Name 'Background' -Type 'String' -Value "$($color.R) $($color.G) $($color.B)" -Force;
+}
+
+function Set-WallpaperImage {
+	param(
+		[string]
+		$LiteralPath
+	);
+
+	if( $LiteralPath | Test-Path ) {
+		[WallpaperSetter]::SetDesktopImage( $LiteralPath );
+		Set-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Wallpapers' -Name 'BackgroundType' -Type 'DWord' -Value 0 -Force;
+		Set-ItemProperty -Path 'Registry::HKCU\Control Panel\Desktop' -Name 'WallPaper' -Type 'String' -Value $LiteralPath -Force;
+	} else {
+		"Cannot use '$LiteralPath' as a desktop wallpaper because that file does not exist.";
+	}
+}
+Set-WallpaperImage -LiteralPath 'C:\Windows\Setup\Scripts\Wallpaper';
+		</File>
+		<File path="C:\Windows\Setup\Scripts\unattend-01.ps1">
+Get-NetConnectionProfile -ErrorAction SilentlyContinue | Where-Object { $_.NetworkCategory -eq 'Public' } | Set-NetConnectionProfile -NetworkCategory Private
+		</File>
+		<File path="C:\Windows\Setup\Scripts\unattend-02.ps1">
+$powercfg = "$env:windir\System32\powercfg.exe"
+$ultimateTemplate = "e9a42b02-d5df-448d-aa00-03f14749eb61"
+$highPerfFallback = "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+
+# 1. Verifica se o plano Desempenho Maximo ja existe para nao duplicar
+$planosExistentes = &amp; $powercfg /List
+$linhaUltimate = $planosExistentes | Where-Object { $_ -match "Ultimate Performance|Desempenho M[a&#xE1;]ximo" } | Select-Object -First 1
+
+if ($linhaUltimate -match '\b([a-f0-9-]{36})\b') {
+    &amp; $powercfg /SetActive $Matches[1]
+} else {
+    $out = &amp; $powercfg /DuplicateScheme $ultimateTemplate 2&gt;$null
+    if ($out -match '\b([a-f0-9-]{36})\b') {
+        &amp; $powercfg /SetActive $Matches[1]
+    } else {
+        # Fallback para Alto Desempenho caso o hardware use Modern Standby
+        &amp; $powercfg /SetActive $highPerfFallback 2&gt;$null
+        Write-Warning "Ultimate Performance indisponivel neste hardware; plano Alto Desempenho ativado."
+    }
+}
+		</File>
+		<File path="C:\Windows\Setup\Scripts\unattend-03.ps1">
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    Write-Warning "Execute o PowerShell como Administrador para instalar todos os programas."
+    return
+}
+
+$ProgressPreference = 'SilentlyContinue'
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.SecurityProtocolType]::Tls13
+} catch {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+}
+
+$headers = @{ "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }
+$pastaTemp = "$env:TEMP\SetupPosFormatacao"
+New-Item -ItemType Directory -Path $pastaTemp -Force | Out-Null
+
+$ghApi = "https://" + (@("api", "github", "com") -join ".")
+
+function Get-ManifestUrl {
+    param([string]$RelPath, [string]$ArchFilter = "x64")
+    $baseUrl = $ghApi + "/repos/microsoft/winget-pkgs/contents/" + $RelPath
+    $versoes = Invoke-RestMethod -Uri $baseUrl -Headers $headers
+    $ultima = ($versoes | Where-Object { $_.type -eq "dir" } | Sort-Object {
+        try {
+            $limpo = ($_.name -replace '[^0-9.]', '').Trim('.')
+            $partes = @($limpo -split '\.' | Where-Object { $_ -ne '' } | Select-Object -First 4)
+            if ($partes.Count -eq 1) { $partes += "0" }
+            [version]($partes -join '.')
+        } catch {
+            [version]"0.0.0.0"
+        }
+    } -Descending | Select-Object -First 1).name
+
+    $arquivos = Invoke-RestMethod -Uri ($baseUrl + "/" + $ultima) -Headers $headers
+    $yamlFile = $arquivos | Where-Object { $_.name -like "*.installer.yaml" } | Select-Object -First 1
+    $conteudo = (Invoke-WebRequest -Uri $yamlFile.download_url -Headers $headers -UseBasicParsing).Content
+
+    $linhas = $conteudo -split "`r?`n" | Where-Object { $_ -match '^\s*InstallerUrl:\s*http' }
+    $urls = $linhas | ForEach-Object { ($_ -replace '^\s*InstallerUrl:\s*', '').Trim() }
+
+    $selecionada = $urls | Where-Object { $_ -match $ArchFilter } | Select-Object -First 1
+    if (-not $selecionada) { $selecionada = $urls | Select-Object -First 1 }
+    return $selecionada
+}
+
+function Test-ValidExe {
+    param([string]$Path, [int64]$MinBytes)
+    if (-not (Test-Path $Path)) { return $false }
+    if ((Get-Item $Path).Length -lt $MinBytes) { return $false }
+    $stream = [System.IO.File]::OpenRead($Path)
+    try {
+        $b0 = $stream.ReadByte()
+        $b1 = $stream.ReadByte()
+        return ($b0 -eq 0x4D -and $b1 -eq 0x5A)
+    } finally {
+        $stream.Close()
+    }
+}
+
+# 1. Brave Browser
+try {
+    Write-Output "[1/3] Baixando e instalando Brave Browser..."
+    $braveUrl = "https://" + (@("brave-browser-downloads", "s3", "brave", "com") -join ".") + "/latest/brave_installer-x64.exe"
+    $braveExe = "$pastaTemp\BraveSetup.exe"
+    Invoke-WebRequest -Uri $braveUrl -OutFile $braveExe -Headers $headers -MaximumRedirection 10 -UseBasicParsing
+    if (Test-ValidExe -Path $braveExe -MinBytes 50MB) {
+        Start-Process -FilePath $braveExe -ArgumentList "--install", "--silent", "--system-level" -WindowStyle Hidden -Wait
+        Write-Output "[1/3] Brave Browser concluido."
+    } else {
+        Write-Output "[1/3] Falha no Brave: arquivo invalido."
+    }
+} catch {
+    Write-Output "[1/3] Falha no Brave: $($_.Exception.Message)"
+}
+
+# 2. Wise Memory Optimizer
+try {
+    Write-Output "[2/3] Baixando e instalando Wise Memory Optimizer..."
+    $wiseUrl = Get-ManifestUrl -RelPath "manifests/w/WiseCleaner/WiseMemoryOptimizer" -ArchFilter ".*"
+    $wiseExe = "$pastaTemp\WMOSetup.exe"
+    Invoke-WebRequest -Uri $wiseUrl -OutFile $wiseExe -Headers $headers -MaximumRedirection 10 -UseBasicParsing
+    if (Test-ValidExe -Path $wiseExe -MinBytes 2MB) {
+        Start-Process -FilePath $wiseExe -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-" -WindowStyle Hidden -Wait
+        Write-Output "[2/3] Wise Memory Optimizer concluido."
+    } else {
+        Write-Output "[2/3] Falha no Wise Memory Optimizer: arquivo invalido."
+    }
+} catch {
+    Write-Output "[2/3] Falha no Wise Memory Optimizer: $($_.Exception.Message)"
+}
+
+# 3. Bitdefender Antivirus Free
+try {
+    Write-Output "[3/3] Baixando e instalando Bitdefender Antivirus Free..."
+    $bdUrl = Get-ManifestUrl -RelPath "manifests/b/Bitdefender/Bitdefender" -ArchFilter ".*"
+    $bdExe = "$pastaTemp\BitdefenderSetup.exe"
+    Invoke-WebRequest -Uri $bdUrl -OutFile $bdExe -Headers $headers -MaximumRedirection 10 -UseBasicParsing
+    if (Test-ValidExe -Path $bdExe -MinBytes 5MB) {
+        Start-Process -FilePath $bdExe -ArgumentList "/bdparams", "/silent" -WindowStyle Hidden -Wait
+        Start-Sleep -Seconds 5
+        $limiteTempo = (Get-Date).AddMinutes(10)
+        while ((Get-Date) -lt $limiteTempo -and (Get-Process -Name "installer","BitdefenderSetup" -ErrorAction SilentlyContinue | Where-Object { $_.Path -and ($_.Path -like "*Bitdefender*" -or $_.Path -like "*SetupPosFormatacao*") })) {
+            Start-Sleep -Seconds 3
+        }
+        Write-Output "[3/3] Bitdefender Antivirus Free concluido."
+    } else {
+        Write-Output "[3/3] Falha no Bitdefender: arquivo invalido."
+    }
+} catch {
+    Write-Output "[3/3] Falha no Bitdefender: $($_.Exception.Message)"
+}
+
+if (Test-Path $pastaTemp) {
+    Remove-Item -Path $pastaTemp -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+Write-Output "Processo finalizado."
+Start-Sleep -Seconds 2
+
+# Traz a janela (PowerShell classico ou Windows Terminal) para o topo acima de todas as outras janelas
+try {
+    if (-not ([System.Management.Automation.PSTypeName]'WinTop').Type) {
+        $winCode = "using System; using System.Runtime.InteropServices; public class WinTop { [DllImport(""kernel32.dll"")] public static extern IntPtr GetConsoleWindow(); [DllImport(""user32.dll"")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport(""user32.dll"")] public static extern bool SetForegroundWindow(IntPtr hWnd); [DllImport(""user32.dll"")] public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags); }"
+        Add-Type -TypeDefinition $winCode
+    }
+
+    $hwnd = (Get-Process -Id $PID).MainWindowHandle
+    if ($hwnd -eq [IntPtr]::Zero -and $env:WT_SESSION) {
+        $wt = Get-Process -Name "WindowsTerminal" -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+        if ($wt) { $hwnd = $wt.MainWindowHandle }
+    }
+    if ($hwnd -eq [IntPtr]::Zero) {
+        $hwnd = [WinTop]::GetConsoleWindow()
+    }
+
+    if ($hwnd -ne [IntPtr]::Zero) {
+        [WinTop]::ShowWindow($hwnd, 9) | Out-Null
+        [WinTop]::SetWindowPos($hwnd, [IntPtr](-1), 0, 0, 0, 0, 0x0003) | Out-Null
+        [WinTop]::SetForegroundWindow($hwnd) | Out-Null
+    }
+} catch {}
+
+# Encerramento elegante (2 segundos piscando em negrito e fecha a janela)
+$largura = 74
+try { $largura = [Math]::Max(66, $Host.UI.RawUI.WindowSize.Width) } catch {}
+$frase = "TH TE DESEJA UM BOM PROVEITO DO SISTEMA E DO SEU HARDWARE"
+$borda = "=" * ($frase.Length + 8)
+$padBorda = " " * [Math]::Max(0, [Math]::Floor(($largura - $borda.Length) / 2))
+$padFrase = " " * [Math]::Max(0, [Math]::Floor(($largura - $frase.Length) / 2))
+
+$suportaAnsi = [bool]$env:WT_SESSION
+try { if ($Host.UI.SupportsVirtualTerminal) { $suportaAnsi = $true } } catch {}
+$bOn = if ($suportaAnsi) { "$([char]27)[1m" } else { "" }
+$bOff = if ($suportaAnsi) { "$([char]27)[0m" } else { "" }
+
+for ($i = 0; $i -lt 4; $i++) {
+    Clear-Host
+    Write-Host "`n`n"
+    Write-Host "$padBorda$borda" -ForegroundColor DarkCyan
+    Write-Host ""
+    if ($i % 2 -eq 0) {
+        Write-Host "$padFrase$bOn$frase$bOff" -ForegroundColor White
+    } else {
+        Write-Host "$padFrase$bOn$frase$bOff" -ForegroundColor Cyan
+    }
+    Write-Host ""
+    Write-Host "$padBorda$borda" -ForegroundColor DarkCyan
+    Start-Sleep -Milliseconds 500
+}
+
+exit
+		</File>
+		<File path="C:\Windows\Setup\Scripts\unattend-04.ps1">
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    Write-Warning "Execute o PowerShell como Administrador para instalar drivers."
+    return
+}
+
+$suportaAnsi = [bool]$env:WT_SESSION
+try { if ($Host.UI.SupportsVirtualTerminal) { $suportaAnsi = $true } } catch {}
+
+function Show-ProgressoDriver {
+    param([int]$Percentual, [string]$Status)
+    $p = [Math]::Max(0, [Math]::Min(100, $Percentual))
+    Write-Progress -Activity "Instalador Automatico de Drivers (Realtek / Audio / Rede)" -Status "$p% - $Status" -PercentComplete $p
+
+    $textoPct = "[$p%]"
+    if ($suportaAnsi) {
+        $esc = [char]27
+        if ($p -le 20) {
+            $corAnsi = "$esc[1;38;2;235;65;65m"
+        } elseif ($p -le 60) {
+            $corAnsi = "$esc[1;38;2;70;145;255m"
+        } elseif ($p -le 80) {
+            $corAnsi = "$esc[1;38;2;0;210;200m"
+        } else {
+            $fator = ($p - 80) / 20.0
+            $r = [int][Math]::Round(0 + (40 * $fator))
+            $g = [int][Math]::Round(210 + (45 * $fator))
+            $b = [int][Math]::Round(200 - (120 * $fator))
+            $corAnsi = "$esc[1;38;2;$r;$g;$b`m"
+        }
+        $reset = "$esc[0m"
+        Write-Host "$corAnsi$textoPct$reset " -NoNewline
+        Write-Host $Status
+    } else {
+        $corConsole = if ($p -le 20) { "Red" }
+                      elseif ($p -le 60) { "Blue" }
+                      elseif ($p -le 80) { "Cyan" }
+                      elseif ($p -le 90) { "DarkGreen" }
+                      else { "Green" }
+        Write-Host "$textoPct " -ForegroundColor $corConsole -NoNewline
+        Write-Host $Status
+    }
+}
+
+Show-ProgressoDriver -Percentual 5 -Status "Desbloqueando dispositivos e re-escaneando hardware..."
+
+# 1. Remove qualquer bloqueio de instalacao de dispositivo e libera o Windows Update
+Remove-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Restrictions" -Recurse -Force -ErrorAction SilentlyContinue
+$wuPolicy = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"
+if (Test-Path $wuPolicy) {
+    Remove-ItemProperty -Path $wuPolicy -Name "DoNotConnectToWindowsUpdateInternetLocations", "WUServer", "WUStatusServer" -ErrorAction SilentlyContinue
+}
+if (Test-Path "$wuPolicy\AU") {
+    Set-ItemProperty -Path "$wuPolicy\AU" -Name "UseWUServer" -Value 0 -ErrorAction SilentlyContinue
+}
+
+&amp; pnputil.exe /scan-devices | Out-Null
+
+foreach ($svc in @("BITS", "wuauserv")) {
+    Set-Service -Name $svc -StartupType Manual -ErrorAction SilentlyContinue
+    Start-Service -Name $svc -ErrorAction SilentlyContinue
+}
+
+$session = $null
+$driversAlvo = $null
+$instalouAlgoOnline = $false
+
+try {
+    Show-ProgressoDriver -Percentual 20 -Status "Buscando drivers oficiais no catalogo (Audio, LAN e Rede)..."
+
+    $session = New-Object -ComObject Microsoft.Update.Session
+    $searcher = $session.CreateUpdateSearcher()
+    $searcher.ServerSelection = 2
+    $resultado = $searcher.Search("IsInstalled=0 and Type='Driver'")
+
+    Show-ProgressoDriver -Percentual 35 -Status "Filtrando dispositivos (prioridade Realtek)..."
+
+    $driversAlvo = New-Object -ComObject Microsoft.Update.UpdateColl
+
+    foreach ($update in $resultado.Updates) {
+        $titulo = [string]$update.Title
+        $fabricante = ""
+        $classe = ""
+        try { $fabricante = [string]$update.DriverManufacturer } catch {}
+        try { $classe = [string]$update.DriverClass } catch {}
+
+        $ehCategoriaAlvo = ($classe -match "MEDIA|NET|Audio|Network") -or ($titulo -match "Audio|High Definition|Ethernet|PCIe|GBE|LAN|Wireless|WLAN|Wi-Fi|Network")
+        $ehRealtek = ($fabricante -match "Realtek") -or ($titulo -match "Realtek")
+
+        if ($ehCategoriaAlvo -and ($ehRealtek -or $classe -match "MEDIA|NET")) {
+            if (-not $update.EulaAccepted) {
+                $update.AcceptEula()
+            }
+            Write-Output "  -&gt; Encontrado no catalogo: $titulo"
+            $driversAlvo.Add($update) | Out-Null
+        }
+    }
+
+    $total = $driversAlvo.Count
+    if ($total -gt 0) {
+        for ($i = 0; $i -lt $total; $i++) {
+            $item = $driversAlvo.Item($i)
+            $pctDownload = 40 + [int](($i / $total) * 25)
+            Show-ProgressoDriver -Percentual $pctDownload -Status "Baixando ($($i + 1)/$total): $($item.Title)"
+
+            $colecaoUnica = New-Object -ComObject Microsoft.Update.UpdateColl
+            $colecaoUnica.Add($item) | Out-Null
+
+            $downloader = $session.CreateUpdateDownloader()
+            $downloader.Updates = $colecaoUnica
+            try { $downloader.Priority = 3 } catch {}
+            $downloader.Download() | Out-Null
+
+            [System.Runtime.InteropServices.Marshal]::ReleaseComObject($colecaoUnica) | Out-Null
+            [System.Runtime.InteropServices.Marshal]::ReleaseComObject($item) | Out-Null
+        }
+
+        for ($i = 0; $i -lt $total; $i++) {
+            $item = $driversAlvo.Item($i)
+            if (-not $item.IsDownloaded) {
+                [System.Runtime.InteropServices.Marshal]::ReleaseComObject($item) | Out-Null
+                continue
+            }
+
+            $pctInstall = 65 + [int](($i / $total) * 20)
+            Show-ProgressoDriver -Percentual $pctInstall -Status "Instalando ($($i + 1)/$total): $($item.Title)"
+
+            $colecaoUnica = New-Object -ComObject Microsoft.Update.UpdateColl
+            $colecaoUnica.Add($item) | Out-Null
+
+            $installer = $session.CreateUpdateInstaller()
+            $installer.Updates = $colecaoUnica
+            try { $installer.IsForced = $true } catch {}
+            $installResult = $installer.Install()
+
+            if ($installResult.ResultCode -in 2, 3) {
+                $instalouAlgoOnline = $true
+            }
+            [System.Runtime.InteropServices.Marshal]::ReleaseComObject($colecaoUnica) | Out-Null
+            [System.Runtime.InteropServices.Marshal]::ReleaseComObject($item) | Out-Null
+        }
+    }
+} catch {
+    Write-Output "Aviso na consulta online: $($_.Exception.Message)"
+} finally {
+    if ($driversAlvo) { [System.Runtime.InteropServices.Marshal]::ReleaseComObject($driversAlvo) | Out-Null }
+    if ($session) { [System.Runtime.InteropServices.Marshal]::ReleaseComObject($session) | Out-Null }
+}
+
+# 2. Fallback: Se ainda houver dispositivos de Audio/Rede sem driver (ex: VM ou hardware generico), restaura do WinSxS
+$semDriver = Get-PnpDevice -ErrorAction SilentlyContinue | Where-Object {
+    ($_.Status -ne 'OK') -and ($_.Class -in @('MEDIA', 'Net', 'Unknown') -or $_.FriendlyName -match 'Audio|Som|Multimedia|Ethernet|Network|Rede|Controlador')
+}
+
+if ($semDriver) {
+    Show-ProgressoDriver -Percentual 90 -Status "Restaurando drivers base para dispositivos sem driver..."
+    $infsWinSxS = Get-ChildItem -Path "$env:windir\WinSxS" -Recurse -Filter "*.inf" -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -match "^(hdaudio|hdaudbus|wdmaudio|usbaudio|ac97intc|ichaud|netrtwlane|netwtw|e1d|e1r)\.inf$"
+    }
+    foreach ($inf in $infsWinSxS) {
+        &amp; pnputil.exe /add-driver "$($inf.FullName)" /install 2&gt;$null | Out-Null
+    }
+    &amp; pnputil.exe /scan-devices | Out-Null
+}
+
+Show-ProgressoDriver -Percentual 100 -Status "Processo de drivers finalizado!"
+Write-Progress -Activity "Instalador Automatico de Drivers (Realtek / Audio / Rede)" -Completed
+		</File>
+		<File path="C:\Windows\Setup\Scripts\unattend-05.reg">
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\Ndu]
+"Start"=dword:00000008
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile]
+"SystemResponsiveness"=dword:00000005
+"NetworkThrottlingIndex"=dword:ffffffff
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games]
+"GPU Priority"=dword:00000008
+"Priority"=dword:00000006
+"Scheduling Category"="High"
+"SFIO Priority"="High"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR]
+"AllowGameDVR"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\PriorityControl]
+"Win32PrioritySeparation"=dword:00000026
+
+[HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Services\WSearch]
+"Start"=dword:00000004
+		</File>
+		<File path="C:\Windows\Setup\Scripts\Specialize.ps1">
+$scripts = @(
+	{
+		Remove-Item -LiteralPath 'Registry::HKLM\Software\Microsoft\WindowsUpdate\Orchestrator\UScheduler_Oobe\DevHomeUpdate' -Force -ErrorAction 'SilentlyContinue';
+	};
+	{
+		@(
+		  'C:\Users\Default\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OneDrive.lnk';
+		  'C:\Windows\System32\OneDriveSetup.exe';
+		  'C:\Windows\SysWOW64\OneDriveSetup.exe';
+		) | Where-Object -FilterScript { [System.IO.File]::Exists( $_ ); } | Remove-Item -Verbose -ErrorAction 'Continue';
+	};
+	{
+		reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Communications" /v ConfigureChatAutoInstall /t REG_DWORD /d 0 /f;
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\RemovePackage.ps1';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\RemoveCapability.ps1';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\RemoveFeature.ps1';
+	};
+	{
+		net.exe accounts /maxpwage:UNLIMITED;
+	};
+	{
+		Remove-Item -LiteralPath 'C:\Users\Public\Desktop\Microsoft Edge.lnk' -ErrorAction 'SilentlyContinue' -Verbose;
+	};
+	{
+		auditpol.exe /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable;
+	};
+	{
+		reg.exe add "HKLM\Software\Policies\Microsoft\Windows\CloudContent" /v "DisableWindowsConsumerFeatures" /t REG_DWORD /d 1 /f;
+	};
+	{
+		reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\BitLocker" /v "PreventDeviceEncryption" /t REG_DWORD /d 1 /f;
+	};
+	{
+		reg.exe add "HKLM\Software\Policies\Microsoft\Edge" /v HideFirstRunExperience /t REG_DWORD /d 1 /f;
+	};
+	{
+		reg.exe add "HKLM\Software\Policies\Microsoft\Edge\Recommended" /v BackgroundModeEnabled /t REG_DWORD /d 0 /f;
+		reg.exe add "HKLM\Software\Policies\Microsoft\Edge\Recommended" /v StartupBoostEnabled /t REG_DWORD /d 0 /f;
+	};
+	{
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\ControlAnimations" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\AnimateMinMax" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\TaskbarAnimations" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\DWMAeroPeekEnabled" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\MenuAnimation" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\TooltipAnimation" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\SelectionFade" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\DWMSaveThumbnailEnabled" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\CursorShadow" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\ListviewShadow" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\ThumbnailsOrIcon" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\ListviewAlphaSelect" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\DragFullWindows" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\ComboBoxAnimation" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\FontSmoothing" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\ListBoxSmoothScrolling" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+		Set-ItemProperty -LiteralPath "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects\DropShadow" -Name 'DefaultValue' -Value 1 -Type 'DWord' -Force;
+	};
+	{
+		reg.exe add "HKU\.DEFAULT\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 10 /f;
+	};
+	{
+		  reg.exe add "HKLM\System\CurrentControlSet\Control\DeviceGuard" /v "EnableVirtualizationBasedSecurity" /t REG_DWORD /d 0 /f;
+		  reg.exe add "HKLM\System\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v "Enabled" /t REG_DWORD /d 0 /f;
+		  reg.exe add "HKLM\System\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v "EnabledBootId" /t REG_DWORD /d 0 /f;
+		  reg.exe add "HKLM\System\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v "WasEnabledBy" /t REG_DWORD /d 0 /f;
+	};
+	{
+		reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Device Metadata" /v "PreventDeviceMetadataFromNetwork" /t REG_DWORD /d 1 /f;
+		reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Device Installer" /v "DisableCoInstallers" /t REG_DWORD /d 1 /f;
+	};
+	{
+		try {
+		  $bytes = &amp; 'C:\Windows\Setup\Scripts\GetWallpaper.ps1';
+		  [System.IO.File]::WriteAllBytes( 'C:\Windows\Setup\Scripts\Wallpaper', $bytes );
+		} catch {
+		  $_;
+		}
+	};
+);
+
+&amp; {
+  [float] $complete = 0;
+  [float] $increment = 100 / $scripts.Count;
+  foreach( $script in $scripts ) {
+    Write-Progress -Id 0 -Activity 'Running scripts to customize your Windows installation. Do not close this window.' -PercentComplete $complete;
+    '*** Will now execute command &#xAB;{0}&#xBB;.' -f $(
+      $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1&#x2026;';
+    );
+    $start = [datetime]::Now;
+    &amp; $script;
+    '*** Finished executing command after {0:0} ms.' -f [datetime]::Now.Subtract( $start ).TotalMilliseconds;
+    "`r`n" * 3;
+    $complete += $increment;
+  }
+} *&gt;&amp;1 | Out-String -Width 1KB -Stream &gt;&gt; "C:\Windows\Setup\Scripts\Specialize.log";
+		</File>
+		<File path="C:\Windows\Setup\Scripts\UserOnce.ps1">
+$scripts = @(
+	{
+		Get-AppxPackage -Name 'Microsoft.Windows.Ai.Copilot.Provider' | Remove-AppxPackage;
+	};
+	{
+		Remove-Item -LiteralPath "${env:USERPROFILE}\Desktop\Microsoft Edge.lnk" -ErrorAction 'SilentlyContinue' -Verbose;
+	};
+	{
+		Set-ItemProperty -LiteralPath 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name 'LaunchTo' -Type 'DWord' -Value 1;
+	};
+	{
+		Set-ItemProperty -LiteralPath 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Search' -Name 'SearchboxTaskbarMode' -Type 'DWord' -Value 1;
+	};
+	{
+		Set-ItemProperty -LiteralPath 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects' -Name 'VisualFXSetting' -Type 'DWord' -Value 1 -Force;
+	};
+	{
+		New-Item -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Force;
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{5399e694-6ce5-4d6c-8fce-1d8870fdcba0}' -Value 0 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{b4bfcc3a-db2c-424c-b029-7fe99a87c641}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{a8cdff1c-4878-43be-b5fd-f8091c1c60d0}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{374de290-123f-4565-9164-39c4925e467b}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{f874310e-b6b7-47dc-bc84-b9e6b38f5903}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{1cf1260c-4dd0-4ebb-811f-33c572699fde}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{f02c1a0d-be21-4350-88b0-7367fc96ef3c}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{3add1653-eb32-4cb0-bbd7-dfa0abb5acca}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{645ff040-5081-101b-9f08-00aa002f954e}' -Value 0 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{20d04fe0-3aea-1069-a2d8-08002b30309d}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{59031a47-3f72-44a7-89c5-5595fe6b30ee}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\ClassicStartMenu' -Name '{a0953c92-50dc-43bf-be83-3742fed03c9c}' -Value 1 -Type 'DWord';
+		New-Item -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Force;
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{5399e694-6ce5-4d6c-8fce-1d8870fdcba0}' -Value 0 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{b4bfcc3a-db2c-424c-b029-7fe99a87c641}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{a8cdff1c-4878-43be-b5fd-f8091c1c60d0}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{374de290-123f-4565-9164-39c4925e467b}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{f874310e-b6b7-47dc-bc84-b9e6b38f5903}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{1cf1260c-4dd0-4ebb-811f-33c572699fde}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{f02c1a0d-be21-4350-88b0-7367fc96ef3c}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{3add1653-eb32-4cb0-bbd7-dfa0abb5acca}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{645ff040-5081-101b-9f08-00aa002f954e}' -Value 0 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{20d04fe0-3aea-1069-a2d8-08002b30309d}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{59031a47-3f72-44a7-89c5-5595fe6b30ee}' -Value 1 -Type 'DWord';
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktopIcons\NewStartPanel' -Name '{a0953c92-50dc-43bf-be83-3742fed03c9c}' -Value 1 -Type 'DWord';
+	};
+	{
+		Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Start' -Name 'VisiblePlaces' -Value $( [convert]::FromBase64String('L7Nn496JVUO/zmHzexipN7wkihQM1olCoIBu2buiSIKGCHNSqlFDQp97J3ZYRlnU') ) -Type 'Binary';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\SetColorTheme.ps1';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\SetWallpaper.ps1';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\unattend-04.ps1';
+	};
+	{
+		Get-Process -Name 'explorer' -ErrorAction 'SilentlyContinue' | Where-Object -FilterScript {
+			$_.SessionId -eq ( Get-Process -Id $PID ).SessionId;
+		} | Stop-Process -Force;
+	};
+);
+
+&amp; {
+  [float] $complete = 0;
+  [float] $increment = 100 / $scripts.Count;
+  foreach( $script in $scripts ) {
+    Write-Progress -Id 0 -Activity 'Running scripts to configure this user account. Do not close this window.' -PercentComplete $complete;
+    '*** Will now execute command &#xAB;{0}&#xBB;.' -f $(
+      $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1&#x2026;';
+    );
+    $start = [datetime]::Now;
+    &amp; $script;
+    '*** Finished executing command after {0:0} ms.' -f [datetime]::Now.Subtract( $start ).TotalMilliseconds;
+    "`r`n" * 3;
+    $complete += $increment;
+  }
+} *&gt;&amp;1 | Out-String -Width 1KB -Stream &gt;&gt; "$env:TEMP\UserOnce.log";
+		</File>
+		<File path="C:\Windows\Setup\Scripts\DefaultUser.ps1">
+$scripts = @(
+	{
+		reg.exe add "HKU\DefaultUser\Software\Policies\Microsoft\Windows\WindowsCopilot" /v TurnOffWindowsCopilot /t REG_DWORD /d 1 /f;
+	};
+	{
+		Remove-ItemProperty -LiteralPath 'Registry::HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'OneDriveSetup' -Force -ErrorAction 'Continue';
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v AppCaptureEnabled /t REG_DWORD /d 0 /f;
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "Hidden" /t REG_DWORD /d 1 /f;
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowSuperHidden" /t REG_DWORD /d 1 /f;
+	};
+	{
+		$names = @(
+		  'ContentDeliveryAllowed';
+		  'FeatureManagementEnabled';
+		  'OEMPreInstalledAppsEnabled';
+		  'PreInstalledAppsEnabled';
+		  'PreInstalledAppsEverEnabled';
+		  'SilentInstalledAppsEnabled';
+		  'SoftLandingEnabled';
+		  'SubscribedContentEnabled';
+		  'SubscribedContent-310093Enabled';
+		  'SubscribedContent-338387Enabled';
+		  'SubscribedContent-338388Enabled';
+		  'SubscribedContent-338389Enabled';
+		  'SubscribedContent-338393Enabled';
+		  'SubscribedContent-353694Enabled';
+		  'SubscribedContent-353696Enabled';
+		  'SubscribedContent-353698Enabled';
+		  'SystemPaneSuggestionsEnabled';
+		);
+		
+		foreach( $name in $names ) {
+		  reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager" /v $name /t REG_DWORD /d 0 /f;
+		}
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Policies\Microsoft\Windows\Explorer" /v DisableSearchBoxSuggestions /t REG_DWORD /d 1 /f;
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings" /v TaskbarEndTask /t REG_DWORD /d 1 /f;
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Control Panel\Accessibility\StickyKeys" /v Flags /t REG_SZ /d 10 /f;
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ShowInfoTip" /d 0 /t REG_DWORD /f;
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\DWM" /v ColorPrevalence /t REG_DWORD /d 0 /f;
+	};
+	{
+		reg.exe import "C:\Windows\Setup\Scripts\unattend-05.reg";
+	};
+	{
+		reg.exe add "HKU\DefaultUser\Software\Microsoft\Windows\CurrentVersion\RunOnce" /v "UnattendedSetup" /t REG_SZ /d "powershell.exe -WindowStyle \""Hidden\"" -ExecutionPolicy \""Unrestricted\"" -NoProfile -File \""C:\Windows\Setup\Scripts\UserOnce.ps1\""" /f;
+	};
+);
+
+&amp; {
+  [float] $complete = 0;
+  [float] $increment = 100 / $scripts.Count;
+  foreach( $script in $scripts ) {
+    Write-Progress -Id 0 -Activity 'Running scripts to modify the default user&#x2019;&#x2019;s registry hive. Do not close this window.' -PercentComplete $complete;
+    '*** Will now execute command &#xAB;{0}&#xBB;.' -f $(
+      $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1&#x2026;';
+    );
+    $start = [datetime]::Now;
+    &amp; $script;
+    '*** Finished executing command after {0:0} ms.' -f [datetime]::Now.Subtract( $start ).TotalMilliseconds;
+    "`r`n" * 3;
+    $complete += $increment;
+  }
+} *&gt;&amp;1 | Out-String -Width 1KB -Stream &gt;&gt; "C:\Windows\Setup\Scripts\DefaultUser.log";
+		</File>
+		<File path="C:\Windows\Setup\Scripts\FirstLogon.ps1">
+$scripts = @(
+	{
+		Set-ItemProperty -LiteralPath 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' -Name 'AutoLogonCount' -Type 'DWord' -Force -Value 0;
+	};
+	{
+		cmd.exe /c "rmdir C:\Windows.old";
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\unattend-01.ps1';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\unattend-02.ps1';
+	};
+	{
+		&amp; 'C:\Windows\Setup\Scripts\unattend-03.ps1';
+	};
+	{
+		Remove-Item -LiteralPath @(
+		  'C:\Windows\Panther\unattend.xml';
+		  'C:\Windows\Panther\unattend-original.xml';
+		  'C:\Windows\Setup\Scripts\Wifi.xml';
+		) -Force -ErrorAction 'SilentlyContinue' -Verbose;
+	};
+);
+
+&amp; {
+  [float] $complete = 0;
+  [float] $increment = 100 / $scripts.Count;
+  foreach( $script in $scripts ) {
+    Write-Progress -Id 0 -Activity 'Running scripts to finalize your Windows installation. Do not close this window.' -PercentComplete $complete;
+    '*** Will now execute command &#xAB;{0}&#xBB;.' -f $(
+      $script.ToString().Trim() -replace '\s+', ' ' -replace '^(.{99})(.+)$', '$1&#x2026;';
+    );
+    $start = [datetime]::Now;
+    &amp; $script;
+    '*** Finished executing command after {0:0} ms.' -f [datetime]::Now.Subtract( $start ).TotalMilliseconds;
+    "`r`n" * 3;
+    $complete += $increment;
+  }
+} *&gt;&amp;1 | Out-String -Width 1KB -Stream &gt;&gt; "C:\Windows\Setup\Scripts\FirstLogon.log";
+		</File>
+	</Extensions>
+</unattend>
